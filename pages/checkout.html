@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Checkout — Brasa & Massa</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500;600&family=Playfair+Display:ital@1&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../css/reset.css" />
+  <link rel="stylesheet" href="../css/style.css" />
+  <link rel="stylesheet" href="../css/pages.css" />
+</head>
+<body>
+
+  <header class="navbar scrolled">
+    <a href="../index.html" class="navbar__logo">BRASA<span>&</span>MASSA</a>
+    <nav class="navbar__links">
+      <a href="carrinho.html">← Voltar ao carrinho</a>
+    </nav>
+    <button class="navbar__cart" onclick="window.location.href='carrinho.html'">
+      🛒 <span class="cart-count" id="cartCount">0</span>
+    </button>
+  </header>
+
+  <main class="container">
+    <div class="page-header">
+      <h1>Finalizar <em>Pedido</em></h1>
+      <p>Preencha os dados de entrega e pagamento</p>
+    </div>
+
+    <div class="checkout-layout">
+
+      <!-- FORMULÁRIO -->
+      <div class="checkout-form">
+
+        <!-- Entrega -->
+        <div class="form-section">
+          <h2>📍 Endereço de Entrega</h2>
+          <div class="form-row">
+            <div class="form-group">
+              <label>Nome completo</label>
+              <input type="text" id="nomeCliente" placeholder="Seu nome" />
+            </div>
+            <div class="form-group">
+              <label>Telefone / WhatsApp</label>
+              <input type="tel" id="telefone" placeholder="(11) 99999-0000" />
+            </div>
+          </div>
+          <div class="form-row" style="margin-top:1rem">
+            <div class="form-group">
+              <label>CEP</label>
+              <input type="text" id="cepCheckout" placeholder="00000-000" maxlength="9" />
+            </div>
+            <div class="form-group">
+              <label>Número</label>
+              <input type="text" id="numero" placeholder="123" />
+            </div>
+          </div>
+          <div class="form-row full" style="margin-top:1rem">
+            <div class="form-group">
+              <label>Rua</label>
+              <input type="text" id="rua" placeholder="Preenchido automaticamente pelo CEP" readonly />
+            </div>
+          </div>
+          <div class="form-row" style="margin-top:1rem">
+            <div class="form-group">
+              <label>Bairro</label>
+              <input type="text" id="bairro" placeholder="Bairro" readonly />
+            </div>
+            <div class="form-group">
+              <label>Complemento</label>
+              <input type="text" id="complemento" placeholder="Apto, bloco, etc. (opcional)" />
+            </div>
+          </div>
+        </div>
+
+        <!-- Pagamento -->
+        <div class="form-section">
+          <h2>💳 Pagamento</h2>
+
+          <div class="pagamento-opcoes">
+            <label class="pagamento-opcao active" id="opcaoCartao">
+              <input type="radio" name="pagamento" value="cartao" checked />
+              💳 Cartão de Crédito
+            </label>
+            <label class="pagamento-opcao" id="opcaoPix">
+              <input type="radio" name="pagamento" value="pix" />
+              ⚡ Pix
+            </label>
+            <label class="pagamento-opcao" id="opcaoDebito">
+              <input type="radio" name="pagamento" value="debito" />
+              🏦 Cartão de Débito
+            </label>
+            <label class="pagamento-opcao" id="opcaoDinheiro">
+              <input type="radio" name="pagamento" value="dinheiro" />
+              💵 Dinheiro
+            </label>
+          </div>
+
+          <!-- Campos Cartão -->
+          <div class="campos-cartao" id="camposCartao">
+            <div class="form-row full">
+              <div class="form-group">
+                <label>Número do Cartão</label>
+                <input type="text" id="numCartao" placeholder="0000 0000 0000 0000" maxlength="19" />
+              </div>
+            </div>
+            <div class="form-row" style="margin-top:1rem">
+              <div class="form-group">
+                <label>Nome no Cartão</label>
+                <input type="text" id="nomeCartao" placeholder="Como está no cartão" />
+              </div>
+            </div>
+            <div class="form-row trio" style="margin-top:1rem">
+              <div class="form-group">
+                <label>Validade</label>
+                <input type="text" id="validade" placeholder="MM/AA" maxlength="5" />
+              </div>
+              <div class="form-group">
+                <label>CVV</label>
+                <input type="text" id="cvv" placeholder="000" maxlength="4" />
+              </div>
+              <div class="form-group">
+                <label>Parcelas</label>
+                <select id="parcelas">
+                  <option value="1">1x sem juros</option>
+                  <option value="2">2x sem juros</option>
+                  <option value="3">3x sem juros</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="aviso-gateway">
+              <!-- TODO: Integração com gateway de pagamento -->
+              <strong>⚠️ Nota de desenvolvimento:</strong> Este formulário é visual/portfólio.
+              Para processar pagamentos reais, integrar com
+              <strong>Stripe</strong>, <strong>Mercado Pago</strong> ou <strong>Pagar.me</strong>
+              via backend (Node.js / Next.js). Os dados do cartão NUNCA devem ser enviados
+              diretamente ao seu servidor — use o SDK do gateway.
+            </div>
+          </div>
+
+          <!-- Pix info -->
+          <div id="camposPix" style="display:none">
+            <div style="background:var(--carvao-md);border:1px solid var(--carvao-lt);border-radius:var(--radius-md);padding:1.5rem;text-align:center;margin-top:1rem">
+              <p style="font-size:3rem;margin-bottom:0.5rem">⚡</p>
+              <p style="font-weight:600;margin-bottom:0.5rem">Pague com Pix</p>
+              <p style="font-size:0.85rem;color:var(--cinza-lt)">
+                Após confirmar o pedido, você receberá o QR Code e a chave Pix.<br/>
+                <strong style="color:var(--brasa-lt)">TODO: Integrar geração de QR Code via API do gateway</strong>
+              </p>
+            </div>
+          </div>
+
+          <!-- Dinheiro info -->
+          <div id="camposDinheiro" style="display:none">
+            <div class="form-row" style="margin-top:1rem">
+              <div class="form-group">
+                <label>Troco para quanto?</label>
+                <input type="text" id="troco" placeholder="R$ 0,00 (sem troco)" />
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- RESUMO -->
+      <aside class="resumo" id="resumoCheckout">
+        <h2>Resumo</h2>
+        <!-- Preenchido por JS -->
+      </aside>
+
+    </div>
+  </main>
+
+  <div class="toast" id="toast"></div>
+
+  <script src="../js/produtos.js"></script>
+  <script src="../js/carrinho.js"></script>
+  <script src="../js/checkout.js"></script>
+</body>
+</html>

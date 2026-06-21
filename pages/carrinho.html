@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Carrinho — Brasa & Massa</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500;600&family=Playfair+Display:ital@1&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../css/reset.css" />
+  <link rel="stylesheet" href="../css/style.css" />
+  <link rel="stylesheet" href="../css/pages.css" />
+</head>
+<body>
+
+  <header class="navbar scrolled" id="navbar">
+    <a href="../index.html" class="navbar__logo">BRASA<span>&</span>MASSA</a>
+    <nav class="navbar__links">
+      <a href="../index.html#cardapio">Cardápio</a>
+      <a href="../index.html#sobre">Sobre</a>
+    </nav>
+    <button class="navbar__cart" onclick="window.location.href='carrinho.html'">
+      🛒 <span class="cart-count" id="cartCount">0</span>
+    </button>
+  </header>
+
+  <main class="container">
+    <div class="page-header">
+      <h1>Seu <em>Carrinho</em></h1>
+      <p id="subtituloCarrinho">Revise seus itens antes de continuar</p>
+    </div>
+
+    <div class="carrinho-layout" id="carrinhoLayout">
+      <!-- Preenchido via JS -->
+    </div>
+  </main>
+
+  <div class="toast" id="toast"></div>
+
+  <script src="../js/produtos.js"></script>
+  <script src="../js/carrinho.js"></script>
+  <script src="../js/carrinho-page.js"></script>
+</body>
+</html>

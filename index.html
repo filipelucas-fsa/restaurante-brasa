@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Brasa & Massa — Burguer & Pizza</title>
+  <meta name="description" content="Os melhores burgers artesanais e pizzas da cidade. Peça agora!" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500;600&family=Playfair+Display:ital@1&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/reset.css" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <header class="navbar" id="navbar">
+    <a href="index.html" class="navbar__logo">BRASA<span>&</span>MASSA</a>
+    <nav class="navbar__links">
+      <a href="#cardapio">Cardápio</a>
+      <a href="#sobre">Sobre</a>
+      <a href="#contato">Contato</a>
+    </nav>
+    <button class="navbar__cart" id="btnCarrinho" onclick="window.location.href='pages/carrinho.html'">
+      🛒 <span class="cart-count" id="cartCount">0</span>
+    </button>
+  </header>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero__bg"></div>
+    <div class="hero__content">
+      <p class="hero__eyebrow">Artesanal desde 2019</p>
+      <h1 class="hero__title">Feito na<br/><em>brasa.</em><br/>Com alma.</h1>
+      <p class="hero__sub">Burgers e pizzas que você não esquece. Ingredientes frescos, receitas autorais, entrega rápida.</p>
+      <a href="#cardapio" class="btn btn--primary">Ver Cardápio</a>
+    </div>
+    <div class="hero__badge">
+      <span>+2.000</span>
+      <small>pedidos esse mês</small>
+    </div>
+  </section>
+
+  <!-- CATEGORIAS -->
+  <section class="categorias" id="cardapio">
+    <div class="container">
+      <div class="categorias__tabs">
+        <button class="tab active" data-cat="todos">Tudo</button>
+        <button class="tab" data-cat="burger">🍔 Burgers</button>
+        <button class="tab" data-cat="pizza">🍕 Pizzas</button>
+        <button class="tab" data-cat="bebida">🥤 Bebidas</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- CARDÁPIO -->
+  <section class="cardapio container" id="produtos">
+    <div class="cardapio__grid" id="produtosGrid">
+      <!-- Preenchido via JS -->
+    </div>
+  </section>
+
+  <!-- SOBRE -->
+  <section class="sobre" id="sobre">
+    <div class="container sobre__inner">
+      <div class="sobre__texto">
+        <p class="sobre__eyebrow">Nossa história</p>
+        <h2>Começou numa<br/><em>churrasqueira</em><br/>de fundo de quintal.</h2>
+        <p>Em 2019, o chef Bruno Carvalho largou o emprego de engenheiro pra fazer o que sempre amou: cozinhar do jeito certo. Sem atalhos. Sem congelado. Com pão brioche feito toda manhã e molhos que levam horas.</p>
+        <p>Hoje, a Brasa & Massa serve mais de 2.000 pedidos por mês — mas cada um ainda sai como o primeiro.</p>
+      </div>
+      <div class="sobre__numeros">
+        <div class="numero">
+          <strong>5+</strong>
+          <span>anos no mercado</span>
+        </div>
+        <div class="numero">
+          <strong>24</strong>
+          <span>itens no cardápio</span>
+        </div>
+        <div class="numero">
+          <strong>4.9★</strong>
+          <span>avaliação média</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTATO -->
+  <section class="contato container" id="contato">
+    <h2>Onde nos <em>encontrar</em></h2>
+    <div class="contato__grid">
+      <div class="contato__info">
+        <p>📍 Rua das Brasas, 404 — Centro</p>
+        <p>📞 (11) 99999-0000</p>
+        <p>⏰ Ter–Dom: 18h às 23h</p>
+        <p>📦 Delivery via WhatsApp ou app</p>
+      </div>
+      <div class="contato__redes">
+        <a href="#" class="rede">Instagram</a>
+        <a href="#" class="rede">iFood</a>
+        <a href="#" class="rede">WhatsApp</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <p>© 2025 Brasa & Massa. Todos os direitos reservados.</p>
+    <p class="footer__dev">Site desenvolvido como projeto de portfólio front-end</p>
+  </footer>
+
+  <!-- TOAST de notificação -->
+  <div class="toast" id="toast">Item adicionado ao carrinho ✓</div>
+
+  <script src="js/produtos.js"></script>
+  <script src="js/carrinho.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

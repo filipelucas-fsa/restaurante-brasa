@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pedido Confirmado — Brasa & Massa</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500;600&family=Playfair+Display:ital@1&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../css/reset.css" />
+  <link rel="stylesheet" href="../css/style.css" />
+  <link rel="stylesheet" href="../css/pages.css" />
+</head>
+<body>
+
+  <header class="navbar scrolled">
+    <a href="../index.html" class="navbar__logo">BRASA<span>&</span>MASSA</a>
+  </header>
+
+  <section class="confirmacao">
+    <div class="confirmacao__box">
+      <div class="confirmacao__icone">🔥</div>
+      <h1>Pedido <em>Confirmado!</em></h1>
+      <p>Sua comida já foi para a brasa. Preparando tudo com carinho e capricho.</p>
+      <p>Acompanhe pelo WhatsApp ou aguarde na porta — chegará quentinho.</p>
+
+      <div class="confirmacao__numero">
+        <small>Número do pedido</small>
+        <strong id="numPedido">BM-000000</strong>
+      </div>
+
+      <p style="font-size:0.85rem;color:var(--cinza-lt)">
+        Tempo estimado: <strong style="color:var(--creme)">35–50 minutos</strong>
+      </p>
+
+      <div class="confirmacao__acoes">
+        <a href="../index.html" class="btn btn--primary">Fazer novo pedido</a>
+        <a href="#" class="btn btn--outline">Acompanhar no WhatsApp</a>
+      </div>
+    </div>
+  </section>
+
+  <script src="../js/produtos.js"></script>
+  <script src="../js/carrinho.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const num = localStorage.getItem('brasa_ultimo_pedido') || 'BM-000000';
+      document.getElementById('numPedido').textContent = num;
+    });
+  </script>
+</body>
+</html>
